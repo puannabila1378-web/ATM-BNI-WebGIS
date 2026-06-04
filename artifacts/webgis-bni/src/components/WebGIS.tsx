@@ -12,44 +12,49 @@ L.Icon.Default.mergeOptions({
 
 const SURVEY_PHOTOS = [
   {
-    label: "Survei di ATM Kampus UNri",
-    location: "Jl. HR Soebrantas, Panam",
-    date: "Maret 2024",
+    label: "Survei ATM Kampus UNri",
+    location: "Jl. HR Soebrantas Km. 12,5 — Panam",
+    date: "18 Maret 2025",
+    tag: "Kampus",
     rotate: "-2deg",
     accent: "#1e3a5f",
-    src: "", // ganti dengan URL foto asli
+    src: "/foto-survei/foto1.jpg",
   },
   {
-    label: "Survei di ATM HR Soebrantas",
-    location: "Jl. HR Soebrantas No.155",
-    date: "Maret 2024",
+    label: "Survei ATM Jl. HR Soebrantas",
+    location: "Jl. HR Soebrantas No.155 — Tampan",
+    date: "18 Maret 2025",
+    tag: "Jalan Raya",
     rotate: "1.5deg",
     accent: "#2d4a2d",
-    src: "",
+    src: "/foto-survei/foto2.jpg",
   },
   {
-    label: "Survei di ATM Mall SKA",
-    location: "Jl. Soekarno Hatta, Pekanbaru",
-    date: "April 2024",
+    label: "Survei ATM Mall SKA Pekanbaru",
+    location: "Jl. Soekarno Hatta No.1 — Labuh Baru",
+    date: "25 Maret 2025",
+    tag: "Mall",
     rotate: "-1deg",
     accent: "#4a2d1a",
-    src: "",
+    src: "/foto-survei/foto3.jpg",
   },
   {
-    label: "Survei di ATM Sudirman City Walk",
-    location: "Jl. Jenderal Sudirman, Pekanbaru",
-    date: "April 2024",
+    label: "Survei ATM Sudirman City Walk",
+    location: "Jl. Jenderal Sudirman — Simpang Tiga",
+    date: "25 Maret 2025",
+    tag: "Pusat Kota",
     rotate: "2deg",
     accent: "#1a2d4a",
-    src: "",
+    src: "/foto-survei/foto4.jpg",
   },
   {
-    label: "Survei di ATM Kantor Cabang Utama",
-    location: "Jl. Jenderal Sudirman No.499",
-    date: "April 2024",
+    label: "Survei ATM Kantor Cabang Utama",
+    location: "Jl. Jenderal Sudirman No.499 — Pekanbaru",
+    date: "1 April 2025",
+    tag: "Kantor Cabang",
     rotate: "-1.5deg",
     accent: "#3a1a4a",
-    src: "",
+    src: "/foto-survei/foto5.jpg",
   },
 ];
 
@@ -667,76 +672,106 @@ export default function WebGIS() {
               <button className="modal-close" onClick={() => setShowDiary(false)}>✕</button>
             </div>
 
-            {/* Photo area */}
-            <div className="diary-stage">
-              {/* Paperclip top */}
-              <div className="paperclip paperclip-tl" />
-              <div className="paperclip paperclip-tr" />
+            {/* Main layout: polaroid kiri + info kanan */}
+            <div className="diary-body">
 
-              {/* Polaroid card */}
-              <div
-                className="polaroid"
-                style={{ transform: `rotate(${SURVEY_PHOTOS[diaryIdx].rotate})` }}
-              >
-                {/* Tape strip */}
-                <div className="tape tape-top" />
+              {/* LEFT: Polaroid + nav */}
+              <div className="diary-left">
+                {/* Stage cork board */}
+                <div className="diary-stage">
+                  <div className="paperclip paperclip-tl" />
+                  <div className="paperclip paperclip-tr" />
+                  <span className="diary-sticker sticker-1">✨</span>
+                  <span className="diary-sticker sticker-2">🗺️</span>
 
-                {/* Photo */}
-                <div
-                  className="polaroid-photo"
-                  style={{ background: SURVEY_PHOTOS[diaryIdx].src
-                    ? undefined
-                    : `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)` }}
-                >
-                  {SURVEY_PHOTOS[diaryIdx].src
-                    ? <img src={SURVEY_PHOTOS[diaryIdx].src} alt={SURVEY_PHOTOS[diaryIdx].label} className="polaroid-img" />
-                    : (
-                      <div className="photo-placeholder">
-                        <span className="photo-ph-icon">📷</span>
-                        <span className="photo-ph-text">Tambahkan foto survei</span>
-                        <span className="photo-ph-hint">ganti src di SURVEY_PHOTOS</span>
-                      </div>
-                    )
-                  }
-                  {/* Film grain overlay */}
-                  <div className="photo-grain" />
+                  <div
+                    className="polaroid"
+                    style={{ transform: `rotate(${SURVEY_PHOTOS[diaryIdx].rotate})` }}
+                  >
+                    <div className="tape tape-top" />
+                    <div
+                      className="polaroid-photo"
+                      style={{ background: SURVEY_PHOTOS[diaryIdx].src
+                        ? undefined
+                        : `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)` }}
+                    >
+                      {SURVEY_PHOTOS[diaryIdx].src
+                        ? <img src={SURVEY_PHOTOS[diaryIdx].src} alt={SURVEY_PHOTOS[diaryIdx].label} className="polaroid-img" onError={e => { (e.currentTarget.parentElement!).style.background = `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)`; e.currentTarget.style.display = "none"; }} />
+                        : (
+                          <div className="photo-placeholder">
+                            <span className="photo-ph-icon">📷</span>
+                            <span className="photo-ph-text">Foto survei</span>
+                            <span className="photo-ph-hint">upload ke /foto-survei/</span>
+                          </div>
+                        )
+                      }
+                      <div className="photo-grain" />
+                    </div>
+                    <div className="polaroid-caption">
+                      <p className="polaroid-label">{SURVEY_PHOTOS[diaryIdx].label}</p>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Caption */}
-                <div className="polaroid-caption">
-                  <p className="polaroid-label">{SURVEY_PHOTOS[diaryIdx].label}</p>
-                  <p className="polaroid-location">📍 {SURVEY_PHOTOS[diaryIdx].location}</p>
-                  <p className="polaroid-date">{SURVEY_PHOTOS[diaryIdx].date}</p>
+                {/* Dots nav */}
+                <div className="diary-nav">
+                  <button className="diary-nav-btn" onClick={() => setDiaryIdx(i => (i - 1 + SURVEY_PHOTOS.length) % SURVEY_PHOTOS.length)}>‹</button>
+                  <div className="diary-dots">
+                    {SURVEY_PHOTOS.map((_, i) => (
+                      <button key={i} className={`diary-dot${i === diaryIdx ? " diary-dot-active" : ""}`} onClick={() => setDiaryIdx(i)} />
+                    ))}
+                  </div>
+                  <button className="diary-nav-btn" onClick={() => setDiaryIdx(i => (i + 1) % SURVEY_PHOTOS.length)}>›</button>
                 </div>
               </div>
 
-              {/* Sticker decorations */}
-              <span className="diary-sticker sticker-1">✨</span>
-              <span className="diary-sticker sticker-2">🗺️</span>
-            </div>
+              {/* RIGHT: Detail info */}
+              <div className="diary-right">
+                {/* Tag badge */}
+                <span className="diary-tag">{SURVEY_PHOTOS[diaryIdx].tag}</span>
 
-            {/* Navigation */}
-            <div className="diary-nav">
-              <button
-                className="diary-nav-btn"
-                onClick={() => setDiaryIdx(i => (i - 1 + SURVEY_PHOTOS.length) % SURVEY_PHOTOS.length)}
-              >‹</button>
-              <div className="diary-dots">
-                {SURVEY_PHOTOS.map((_, i) => (
-                  <button
-                    key={i}
-                    className={`diary-dot${i === diaryIdx ? " diary-dot-active" : ""}`}
-                    onClick={() => setDiaryIdx(i)}
-                  />
-                ))}
+                {/* Title */}
+                <h3 className="diary-info-title">{SURVEY_PHOTOS[diaryIdx].label}</h3>
+
+                {/* Divider */}
+                <div className="diary-info-divider" />
+
+                {/* Detail rows */}
+                <div className="diary-info-rows">
+                  <div className="diary-info-row">
+                    <span className="diary-info-icon">📍</span>
+                    <div>
+                      <p className="diary-info-key">Lokasi</p>
+                      <p className="diary-info-val">{SURVEY_PHOTOS[diaryIdx].location}</p>
+                    </div>
+                  </div>
+                  <div className="diary-info-row">
+                    <span className="diary-info-icon">📅</span>
+                    <div>
+                      <p className="diary-info-key">Tanggal Survei</p>
+                      <p className="diary-info-val">{SURVEY_PHOTOS[diaryIdx].date}</p>
+                    </div>
+                  </div>
+                  <div className="diary-info-row">
+                    <span className="diary-info-icon">👥</span>
+                    <div>
+                      <p className="diary-info-key">Tim Survei</p>
+                      <p className="diary-info-val">Puan Nabila · Giva Nabila · Nabila Maulina</p>
+                    </div>
+                  </div>
+                  <div className="diary-info-row">
+                    <span className="diary-info-icon">🎓</span>
+                    <div>
+                      <p className="diary-info-key">Instansi</p>
+                      <p className="diary-info-val">Universitas Riau — Pekanbaru</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Counter */}
+                <p className="diary-counter">{diaryIdx + 1} / {SURVEY_PHOTOS.length} dokumentasi</p>
               </div>
-              <button
-                className="diary-nav-btn"
-                onClick={() => setDiaryIdx(i => (i + 1) % SURVEY_PHOTOS.length)}
-              >›</button>
             </div>
-
-            <p className="diary-counter">{diaryIdx + 1} / {SURVEY_PHOTOS.length} foto survei</p>
           </div>
         </div>
       )}

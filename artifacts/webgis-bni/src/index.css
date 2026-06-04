@@ -950,13 +950,13 @@ html, body, #root {
 ===================================================== */
 
 .diary-modal {
-  background: rgba(253, 248, 242, 0.97);
+  background: rgba(253, 248, 242, 0.98);
   backdrop-filter: blur(30px);
   border-radius: 28px;
-  border: 1px solid rgba(255,255,255,0.8);
+  border: 1px solid rgba(255,255,255,0.85);
   box-shadow: 0 40px 100px rgba(0,0,0,0.35), 0 0 0 1px rgba(201,168,76,0.12);
   width: 100%;
-  max-width: 460px;
+  max-width: 760px;
   padding: 28px;
   animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -970,7 +970,7 @@ html, body, #root {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .diary-title-group {
@@ -999,56 +999,73 @@ html, body, #root {
   letter-spacing: -0.01em;
 }
 
-/* ── Stage (photo area) ── */
+/* ── Two-column body ── */
+.diary-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.diary-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Stage (cork board) ── */
 .diary-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 320px;
-  background: rgba(0,0,0,0.04);
-  border-radius: 20px;
-  border: 1px dashed rgba(0,0,0,0.12);
+  min-height: 260px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 32px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 32px),
+    #f5f0e8;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.08);
   overflow: hidden;
-  margin-bottom: 20px;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
 }
 
 /* Paperclip decorations */
 .paperclip {
   position: absolute;
-  width: 20px;
-  height: 36px;
-  border: 3px solid #9ca3af;
-  border-radius: 10px 10px 0 0;
+  width: 16px;
+  height: 28px;
+  border: 2.5px solid #b0b8c8;
+  border-radius: 8px 8px 0 0;
   border-bottom: none;
   z-index: 10;
-  top: -4px;
+  top: -3px;
 }
 
 .paperclip::after {
   content: '';
   position: absolute;
-  width: 10px; height: 24px;
-  border: 3px solid #9ca3af;
-  border-radius: 6px 6px 0 0;
+  width: 8px; height: 18px;
+  border: 2.5px solid #b0b8c8;
+  border-radius: 5px 5px 0 0;
   border-bottom: none;
-  top: 4px; left: 2px;
+  top: 3px; left: 1.5px;
 }
 
-.paperclip-tl { left: 40px; transform: rotate(-10deg); }
-.paperclip-tr { right: 40px; transform: rotate(10deg); }
+.paperclip-tl { left: 28px; transform: rotate(-8deg); }
+.paperclip-tr { right: 28px; transform: rotate(8deg); }
 
 /* Polaroid card */
 .polaroid {
   position: relative;
   background: white;
-  padding: 12px 12px 36px;
-  border-radius: 4px;
+  padding: 10px 10px 30px;
+  border-radius: 3px;
   box-shadow:
-    0 20px 60px rgba(0,0,0,0.25),
-    0 4px 16px rgba(0,0,0,0.15),
+    0 12px 40px rgba(0,0,0,0.2),
+    0 3px 10px rgba(0,0,0,0.12),
     inset 0 1px 0 rgba(255,255,255,0.9);
-  width: 280px;
+  width: 200px;
   transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   z-index: 5;
 }
@@ -1056,17 +1073,17 @@ html, body, #root {
 /* Tape strip */
 .tape {
   position: absolute;
-  height: 22px;
-  width: 70px;
-  background: rgba(255, 230, 130, 0.6);
-  border-left: 1px solid rgba(0,0,0,0.06);
-  border-right: 1px solid rgba(0,0,0,0.06);
+  height: 18px;
+  width: 56px;
+  background: rgba(255, 235, 140, 0.65);
+  border-left: 1px solid rgba(0,0,0,0.05);
+  border-right: 1px solid rgba(0,0,0,0.05);
   backdrop-filter: blur(2px);
   z-index: 20;
 }
 
 .tape-top {
-  top: -11px;
+  top: -9px;
   left: 50%;
   transform: translateX(-50%) rotate(-1deg);
   border-radius: 2px;
@@ -1092,20 +1109,20 @@ html, body, #root {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
 
-.photo-ph-icon { font-size: 32px; opacity: 0.5; }
+.photo-ph-icon { font-size: 26px; opacity: 0.45; }
 .photo-ph-text {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 500;
-  color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.65);
 }
 .photo-ph-hint {
   font-family: 'Caveat', cursive;
-  font-size: 11px;
-  color: rgba(255,255,255,0.4);
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
 }
 
 /* Film grain effect */
@@ -1119,60 +1136,44 @@ html, body, #root {
 }
 
 .polaroid-caption {
-  padding-top: 10px;
+  padding-top: 8px;
   text-align: center;
 }
 
 .polaroid-label {
   font-family: 'Caveat', cursive;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 600;
   color: #1a1206;
-  margin-bottom: 2px;
   line-height: 1.2;
-}
-
-.polaroid-location {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-.polaroid-date {
-  font-family: 'Caveat', cursive;
-  font-size: 13px;
-  color: #9ca3af;
-  margin-top: 2px;
 }
 
 /* Sticker decorations */
 .diary-sticker {
   position: absolute;
-  font-size: 22px;
-  opacity: 0.7;
+  font-size: 18px;
+  opacity: 0.65;
   pointer-events: none;
 }
 
-.sticker-1 { bottom: 18px; left: 20px; transform: rotate(-15deg); }
-.sticker-2 { top: 20px; right: 20px; transform: rotate(10deg); }
+.sticker-1 { bottom: 12px; left: 14px; transform: rotate(-15deg); }
+.sticker-2 { top: 14px; right: 14px; transform: rotate(10deg); }
 
 /* Navigation */
 .diary-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-bottom: 10px;
+  gap: 12px;
 }
 
 .diary-nav-btn {
-  width: 40px; height: 40px;
+  width: 34px; height: 34px;
   border-radius: 50%;
   background: white;
   border: 1px solid rgba(0,0,0,0.12);
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  font-size: 22px;
+  font-size: 20px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   line-height: 1;
@@ -1188,11 +1189,11 @@ html, body, #root {
 
 .diary-dots {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .diary-dot {
-  width: 8px; height: 8px;
+  width: 7px; height: 7px;
   border-radius: 50%;
   background: rgba(0,0,0,0.15);
   border: none;
@@ -1205,12 +1206,85 @@ html, body, #root {
   transform: scale(1.3);
 }
 
+/* ── Right panel: detail info ── */
+.diary-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.diary-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 61, 121, 0.08);
+  border: 1px solid rgba(0, 61, 121, 0.15);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bni-blue);
+  align-self: flex-start;
+}
+
+.diary-info-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1206;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.diary-info-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.1), transparent);
+}
+
+.diary-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diary-info-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.diary-info-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.diary-info-key {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.38);
+  margin-bottom: 2px;
+}
+
+.diary-info-val {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a1206;
+  line-height: 1.3;
+}
+
 .diary-counter {
-  text-align: center;
   font-family: var(--font-sans);
   font-size: 11px;
-  color: rgba(0,0,0,0.35);
+  color: rgba(0,0,0,0.3);
   letter-spacing: 0.06em;
+  margin-top: 4px;
 }
 
 /* =====================================================
