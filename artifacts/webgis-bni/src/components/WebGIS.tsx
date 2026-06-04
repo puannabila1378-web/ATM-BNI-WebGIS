@@ -1,60 +1,59 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { ATM_FEATURES, ATMFeature, getTipeConfig, haversineDistance, TIPE_CONFIG } from "@/data/atmData";
+import {
+  ATM_FEATURES,
+  ATMFeature,
+  getTipeConfig,
+  haversineDistance,
+  TIPE_CONFIG,
+} from "@/data/atmData";
 
-delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
+delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)
+  ._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+  iconRetinaUrl:
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
 
 const SURVEY_PHOTOS = [
   {
-    label: "Survei ATM Kampus UNri",
-    location: "Jl. HR Soebrantas Km. 12,5 — Panam",
-    date: "18 Maret 2025",
+    label: "Survei ATM Kampus UNRI",
+    location: "Jl. HR Soebrantas Km. 12,5 — Binawidya Panam",
+    date: "2 Juni 2026",
     tag: "Kampus",
     rotate: "-2deg",
     accent: "#1e3a5f",
     src: "/foto-survei/foto1.jpg",
   },
   {
-    label: "Survei ATM Jl. HR Soebrantas",
+    label: "Survei ATM BNI Banking Cafe",
     location: "Jl. HR Soebrantas No.155 — Tampan",
-    date: "18 Maret 2025",
-    tag: "Jalan Raya",
+    date: "2 Juni 2026",
+    tag: "Ruko",
     rotate: "1.5deg",
     accent: "#2d4a2d",
     src: "/foto-survei/foto2.jpg",
   },
   {
-    label: "Survei ATM Mall SKA Pekanbaru",
-    location: "Jl. Soekarno Hatta No.1 — Labuh Baru",
-    date: "25 Maret 2025",
-    tag: "Mall",
+    label: "Survei ATM BNI SPBU SM AMIN",
+    location: "JL. SM AMIN — Simpang Baru",
+    date: "2 Juni 2026",
+    tag: "SPBU",
     rotate: "-1deg",
     accent: "#4a2d1a",
     src: "/foto-survei/foto3.jpg",
   },
   {
-    label: "Survei ATM Sudirman City Walk",
-    location: "Jl. Jenderal Sudirman — Simpang Tiga",
-    date: "25 Maret 2025",
-    tag: "Pusat Kota",
+    label: "Survei ATM BNI Kantor Pertanahan Kota Pekanbaru",
+    location: "Jl. Naga Sakti No.01 - Simpang Baru",
+    date: "2 Juni 2026",
+    tag: "Intansi Pemerintah",
     rotate: "2deg",
     accent: "#1a2d4a",
     src: "/foto-survei/foto4.jpg",
-  },
-  {
-    label: "Survei ATM Kantor Cabang Utama",
-    location: "Jl. Jenderal Sudirman No.499 — Pekanbaru",
-    date: "1 April 2025",
-    tag: "Kantor Cabang",
-    rotate: "-1.5deg",
-    accent: "#3a1a4a",
-    src: "/foto-survei/foto5.jpg",
   },
 ];
 
@@ -66,7 +65,7 @@ const TEAM_MEMBERS = [
     ig: "@puannabilaaa",
     gmail: "puan.nabila1378@student.unri.ac.id",
     initials: "PN",
-    color: "#003d79",
+    color: "#FF6EC7",
     photo: "/foto-tim/anggota1.jpg",
   },
   {
@@ -74,9 +73,9 @@ const TEAM_MEMBERS = [
     nim: "2403114187",
     role: "Data Analyst & Kartografi",
     ig: "@givanabila",
-    gmail: "giva.nabial4187@student.unri.ac.id",
+    gmail: "giva.nabila4187@student.unri.ac.id",
     initials: "GN",
-    color: "#7c3aed",
+    color: "#FCACBF",
     photo: "/foto-tim/anggota2.jpg",
   },
   {
@@ -94,7 +93,8 @@ const TEAM_MEMBERS = [
 const TILE_LAYERS = {
   osm: {
     url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    attribution:
+      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     label: "Peta",
   },
   sat: {
@@ -169,13 +169,24 @@ export default function WebGIS() {
 
   const [splashDone, setSplashDone] = useState(false);
   const [splashHide, setSplashHide] = useState(false);
-  const [activeLayer, setActiveLayer] = useState<keyof typeof TILE_LAYERS>("osm");
-  const [filter, setFilter] = useState<ActiveFilter>({ q: "", tipe: "", kecamatan: "", kelurahan: "" });
+  const [activeLayer, setActiveLayer] =
+    useState<keyof typeof TILE_LAYERS>("osm");
+  const [filter, setFilter] = useState<ActiveFilter>({
+    q: "",
+    tipe: "",
+    kecamatan: "",
+    kelurahan: "",
+  });
   const [selectedATM, setSelectedATM] = useState<ATMFeature | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const [toast, setToast] = useState<{ msg: string; type: string } | null>(null);
+  const [userLocation, setUserLocation] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+  const [toast, setToast] = useState<{ msg: string; type: string } | null>(
+    null,
+  );
   const [searchResults, setSearchResults] = useState<ATMFeature[]>([]);
   const [showSearch, setShowSearch] = useState(false);
   const [visibleCount, setVisibleCount] = useState(ATM_FEATURES.length);
@@ -190,9 +201,9 @@ export default function WebGIS() {
 
   const allTipes = useMemo(() => {
     const set = new Set<string>();
-    ATM_FEATURES.forEach(f => {
+    ATM_FEATURES.forEach((f) => {
       const t = f.properties.tipe_lokasi;
-      const normalized = (t === "Swallayan") ? "Swalayan" : t;
+      const normalized = t === "Swallayan" ? "Swalayan" : t;
       set.add(normalized);
     });
     return Array.from(set).sort();
@@ -200,30 +211,42 @@ export default function WebGIS() {
 
   const allKecamatan = useMemo(() => {
     const set = new Set<string>();
-    ATM_FEATURES.forEach(f => set.add(f.properties.kecamatan.trim()));
+    ATM_FEATURES.forEach((f) => set.add(f.properties.kecamatan.trim()));
     return Array.from(set).sort();
   }, []);
 
   const kelurahanForKec = useMemo(() => {
     if (!filter.kecamatan) return [];
     const set = new Set<string>();
-    ATM_FEATURES.forEach(f => {
-      if (f.properties.kecamatan.trim() === filter.kecamatan) set.add(f.properties.kelurahan);
+    ATM_FEATURES.forEach((f) => {
+      if (f.properties.kecamatan.trim() === filter.kecamatan)
+        set.add(f.properties.kelurahan);
     });
     return Array.from(set).sort();
   }, [filter.kecamatan]);
 
-  const stats = useMemo(() => ({
-    total: ATM_FEATURES.length,
-    jam24: ATM_FEATURES.filter(f => f.properties.jam_operasional.toLowerCase().includes("24")).length,
-    kecamatan: new Set(ATM_FEATURES.map(f => f.properties.kecamatan.trim())).size,
-    cabang: ATM_FEATURES.filter(f => f.properties.tipe_lokasi === "Kantor Cabang").length,
-  }), []);
+  const stats = useMemo(
+    () => ({
+      total: ATM_FEATURES.length,
+      jam24: ATM_FEATURES.filter((f) =>
+        f.properties.jam_operasional.toLowerCase().includes("24"),
+      ).length,
+      kecamatan: new Set(ATM_FEATURES.map((f) => f.properties.kecamatan.trim()))
+        .size,
+      cabang: ATM_FEATURES.filter(
+        (f) => f.properties.tipe_lokasi === "Kantor Cabang",
+      ).length,
+    }),
+    [],
+  );
 
   const tipeCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    ATM_FEATURES.forEach(f => {
-      const t = f.properties.tipe_lokasi === "Swallayan" ? "Swalayan" : f.properties.tipe_lokasi;
+    ATM_FEATURES.forEach((f) => {
+      const t =
+        f.properties.tipe_lokasi === "Swallayan"
+          ? "Swalayan"
+          : f.properties.tipe_lokasi;
       counts[t] = (counts[t] || 0) + 1;
     });
     return counts;
@@ -232,12 +255,18 @@ export default function WebGIS() {
   useEffect(() => {
     const t1 = setTimeout(() => setSplashHide(true), 2500);
     const t2 = setTimeout(() => setSplashDone(true), 3500);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, []);
 
   useEffect(() => {
     if (!showDiary) return;
-    const iv = setInterval(() => setDiaryIdx(i => (i + 1) % SURVEY_PHOTOS.length), 3500);
+    const iv = setInterval(
+      () => setDiaryIdx((i) => (i + 1) % SURVEY_PHOTOS.length),
+      3500,
+    );
     return () => clearInterval(iv);
   }, [showDiary]);
 
@@ -257,7 +286,7 @@ export default function WebGIS() {
     tileLayerRef.current = tileLayer;
     mapRef.current = map;
 
-    ATM_FEATURES.forEach(feature => {
+    ATM_FEATURES.forEach((feature) => {
       const [lng, lat] = feature.geometry.coordinates;
       const isBranch = feature.properties.tipe_lokasi === "Kantor Cabang";
       const icon = createMarkerIcon(feature.properties.tipe_lokasi, isBranch);
@@ -291,11 +320,20 @@ export default function WebGIS() {
     markersRef.current.forEach(({ feature, marker }) => {
       const p = feature.properties;
       const q = filter.q.toLowerCase();
-      const tipeNorm = p.tipe_lokasi === "Swallayan" ? "Swalayan" : p.tipe_lokasi;
+      const tipeNorm =
+        p.tipe_lokasi === "Swallayan" ? "Swalayan" : p.tipe_lokasi;
       let visible = true;
-      if (q && !p.nama_atm.toLowerCase().includes(q) && !p.alamat.toLowerCase().includes(q) && !p.kecamatan.toLowerCase().includes(q) && !p.kelurahan.toLowerCase().includes(q)) visible = false;
+      if (
+        q &&
+        !p.nama_atm.toLowerCase().includes(q) &&
+        !p.alamat.toLowerCase().includes(q) &&
+        !p.kecamatan.toLowerCase().includes(q) &&
+        !p.kelurahan.toLowerCase().includes(q)
+      )
+        visible = false;
       if (filter.tipe && tipeNorm !== filter.tipe) visible = false;
-      if (filter.kecamatan && p.kecamatan.trim() !== filter.kecamatan) visible = false;
+      if (filter.kecamatan && p.kecamatan.trim() !== filter.kecamatan)
+        visible = false;
       if (filter.kelurahan && p.kelurahan !== filter.kelurahan) visible = false;
       const el = marker.getElement();
       if (el) {
@@ -309,14 +347,19 @@ export default function WebGIS() {
   }, [filter]);
 
   const handleSearch = useCallback((q: string) => {
-    setFilter(f => ({ ...f, q }));
-    if (!q.trim()) { setSearchResults([]); setShowSearch(false); return; }
+    setFilter((f) => ({ ...f, q }));
+    if (!q.trim()) {
+      setSearchResults([]);
+      setShowSearch(false);
+      return;
+    }
     const lq = q.toLowerCase();
-    const results = ATM_FEATURES.filter(f =>
-      f.properties.nama_atm.toLowerCase().includes(lq) ||
-      f.properties.alamat.toLowerCase().includes(lq) ||
-      f.properties.kecamatan.toLowerCase().includes(lq) ||
-      f.properties.kelurahan.toLowerCase().includes(lq)
+    const results = ATM_FEATURES.filter(
+      (f) =>
+        f.properties.nama_atm.toLowerCase().includes(lq) ||
+        f.properties.alamat.toLowerCase().includes(lq) ||
+        f.properties.kecamatan.toLowerCase().includes(lq) ||
+        f.properties.kelurahan.toLowerCase().includes(lq),
     ).slice(0, 8);
     setSearchResults(results);
     setShowSearch(results.length > 0);
@@ -331,50 +374,67 @@ export default function WebGIS() {
   }, []);
 
   const findMyLocation = useCallback(() => {
-    if (!navigator.geolocation) { showToast("Browser tidak mendukung GPS", "error"); return; }
+    if (!navigator.geolocation) {
+      showToast("Browser tidak mendukung GPS", "error");
+      return;
+    }
     showToast("Mendeteksi lokasi...", "info");
     navigator.geolocation.getCurrentPosition(
-      pos => {
+      (pos) => {
         const { latitude: lat, longitude: lng } = pos.coords;
         setUserLocation({ lat, lng });
         if (userMarkerRef.current) userMarkerRef.current.remove();
-        userMarkerRef.current = L.marker([lat, lng], { icon: createUserIcon() }).addTo(mapRef.current!);
+        userMarkerRef.current = L.marker([lat, lng], {
+          icon: createUserIcon(),
+        }).addTo(mapRef.current!);
         mapRef.current?.flyTo([lat, lng], 15, { animate: true, duration: 1 });
         showToast("Lokasi berhasil ditemukan!", "success");
         setTimeout(() => findNearestATM(lat, lng), 1200);
       },
       () => showToast("Izin lokasi ditolak", "error"),
-      { enableHighAccuracy: true, timeout: 10000 }
+      { enableHighAccuracy: true, timeout: 10000 },
     );
   }, [showToast]);
 
-  const findNearestATM = useCallback((lat: number, lng: number) => {
-    let nearest: ATMFeature | null = null;
-    let minDist = Infinity;
-    ATM_FEATURES.forEach(f => {
-      const [fLng, fLat] = f.geometry.coordinates;
-      const d = haversineDistance(lat, lng, fLat, fLng);
-      if (d < minDist) { minDist = d; nearest = f; }
-    });
-    if (!nearest) return;
-    showToast(`ATM terdekat ditemukan (${minDist.toFixed(2)} km)`, "success");
-    setTimeout(() => {
-      flyToATM(nearest!);
-      const ref = markersRef.current.find(m => m.feature === nearest);
-      if (ref) {
-        const el = ref.marker.getElement();
-        if (el) {
-          el.style.filter = "drop-shadow(0 0 12px rgba(243,112,33,0.9))";
-          el.style.transform = "scale(1.3)";
-          setTimeout(() => { el.style.filter = ""; el.style.transform = ""; }, 4000);
+  const findNearestATM = useCallback(
+    (lat: number, lng: number) => {
+      let nearest: ATMFeature | null = null;
+      let minDist = Infinity;
+      ATM_FEATURES.forEach((f) => {
+        const [fLng, fLat] = f.geometry.coordinates;
+        const d = haversineDistance(lat, lng, fLat, fLng);
+        if (d < minDist) {
+          minDist = d;
+          nearest = f;
         }
-      }
-    }, 1400);
-  }, [flyToATM, showToast]);
+      });
+      if (!nearest) return;
+      showToast(`ATM terdekat ditemukan (${minDist.toFixed(2)} km)`, "success");
+      setTimeout(() => {
+        flyToATM(nearest!);
+        const ref = markersRef.current.find((m) => m.feature === nearest);
+        if (ref) {
+          const el = ref.marker.getElement();
+          if (el) {
+            el.style.filter = "drop-shadow(0 0 12px rgba(243,112,33,0.9))";
+            el.style.transform = "scale(1.3)";
+            setTimeout(() => {
+              el.style.filter = "";
+              el.style.transform = "";
+            }, 4000);
+          }
+        }
+      }, 1400);
+    },
+    [flyToATM, showToast],
+  );
 
   const handleLocateNearest = useCallback(() => {
-    if (userLocation) { findNearestATM(userLocation.lat, userLocation.lng); }
-    else { findMyLocation(); }
+    if (userLocation) {
+      findNearestATM(userLocation.lat, userLocation.lng);
+    } else {
+      findMyLocation();
+    }
   }, [userLocation, findNearestATM, findMyLocation]);
 
   const resetFilters = useCallback(() => {
@@ -411,7 +471,9 @@ export default function WebGIS() {
               <h1 className="splash-title-display">
                 <em>ATM</em> Explorer
               </h1>
-              <p className="splash-subtitle">Peta Sebaran &amp; Analisis Lokasi ATM</p>
+              <p className="splash-subtitle">
+                Peta Sebaran &amp; Analisis Lokasi ATM
+              </p>
             </div>
 
             {/* Divider line */}
@@ -439,7 +501,10 @@ export default function WebGIS() {
 
       <header className="topbar">
         <div className="topbar-left">
-          <button className="sidebar-toggle-btn" onClick={() => setSidebarOpen(o => !o)}>
+          <button
+            className="sidebar-toggle-btn"
+            onClick={() => setSidebarOpen((o) => !o)}
+          >
             <span className="hamburger-icon">☰</span>
           </button>
           <div className="brand-logo-wrap">
@@ -451,11 +516,22 @@ export default function WebGIS() {
           </div>
         </div>
         <div className="topbar-right">
-          <button className="topbar-icon-btn" onClick={() => { setShowDiary(true); setDiaryIdx(0); }} title="Diary Survei">
+          <button
+            className="topbar-icon-btn"
+            onClick={() => {
+              setShowDiary(true);
+              setDiaryIdx(0);
+            }}
+            title="Diary Survei"
+          >
             <span>📸</span>
             <span className="topbar-icon-label">Diary Survei</span>
           </button>
-          <button className="topbar-icon-btn" onClick={() => setShowTeam(true)} title="Tim Pengembang">
+          <button
+            className="topbar-icon-btn"
+            onClick={() => setShowTeam(true)}
+            title="Tim Pengembang"
+          >
             <span>👥</span>
             <span className="topbar-icon-label">Tim Kami</span>
           </button>
@@ -475,20 +551,41 @@ export default function WebGIS() {
               className="search-input"
               placeholder="Cari nama ATM, alamat, kecamatan..."
               value={filter.q}
-              onChange={e => handleSearch(e.target.value)}
-              onFocus={() => { if (searchResults.length) setShowSearch(true); }}
+              onChange={(e) => handleSearch(e.target.value)}
+              onFocus={() => {
+                if (searchResults.length) setShowSearch(true);
+              }}
             />
             {filter.q && (
-              <button className="clear-btn" onClick={() => { setFilter(f => ({ ...f, q: "" })); setSearchResults([]); setShowSearch(false); }}>✕</button>
+              <button
+                className="clear-btn"
+                onClick={() => {
+                  setFilter((f) => ({ ...f, q: "" }));
+                  setSearchResults([]);
+                  setShowSearch(false);
+                }}
+              >
+                ✕
+              </button>
             )}
             {showSearch && (
               <div className="search-dropdown">
                 {searchResults.map((f, i) => (
-                  <div key={i} className="search-item" onClick={() => flyToATM(f)}>
-                    <div className="search-item-icon">{getTipeConfig(f.properties.tipe_lokasi).icon}</div>
+                  <div
+                    key={i}
+                    className="search-item"
+                    onClick={() => flyToATM(f)}
+                  >
+                    <div className="search-item-icon">
+                      {getTipeConfig(f.properties.tipe_lokasi).icon}
+                    </div>
                     <div>
-                      <div className="search-item-name">{f.properties.nama_atm}</div>
-                      <div className="search-item-sub">{f.properties.alamat}</div>
+                      <div className="search-item-name">
+                        {f.properties.nama_atm}
+                      </div>
+                      <div className="search-item-sub">
+                        {f.properties.alamat}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -497,32 +594,61 @@ export default function WebGIS() {
           </div>
 
           <section className="panel">
-            <div className="panel-head"><h3>Tipe Lokasi</h3></div>
+            <div className="panel-head">
+              <h3>Tipe Lokasi</h3>
+            </div>
             <div className="chips-container">
-              {allTipes.map(tipe => (
+              {allTipes.map((tipe) => (
                 <button
                   key={tipe}
                   className={`chip${filter.tipe === tipe ? " chip-active" : ""}`}
-                  onClick={() => setFilter(f => ({ ...f, tipe: f.tipe === tipe ? "" : tipe, kelurahan: "" }))}
-                  style={filter.tipe === tipe ? { background: getTipeConfig(tipe).color, color: "#fff", borderColor: getTipeConfig(tipe).color } : {}}
+                  onClick={() =>
+                    setFilter((f) => ({
+                      ...f,
+                      tipe: f.tipe === tipe ? "" : tipe,
+                      kelurahan: "",
+                    }))
+                  }
+                  style={
+                    filter.tipe === tipe
+                      ? {
+                          background: getTipeConfig(tipe).color,
+                          color: "#fff",
+                          borderColor: getTipeConfig(tipe).color,
+                        }
+                      : {}
+                  }
                 >
                   <span>{getTipeConfig(tipe).icon}</span> {tipe}
                 </button>
               ))}
             </div>
-            {(filter.tipe || filter.kecamatan || filter.kelurahan || filter.q) && (
-              <button className="reset-btn" onClick={resetFilters}>Reset Semua Filter</button>
+            {(filter.tipe ||
+              filter.kecamatan ||
+              filter.kelurahan ||
+              filter.q) && (
+              <button className="reset-btn" onClick={resetFilters}>
+                Reset Semua Filter
+              </button>
             )}
           </section>
 
           <section className="panel">
-            <div className="panel-head"><h3>Kecamatan</h3></div>
+            <div className="panel-head">
+              <h3>Kecamatan</h3>
+            </div>
             <div className="region-list">
-              {allKecamatan.map(kec => (
+              {allKecamatan.map((kec) => (
                 <button
                   key={kec}
                   className={`region-btn${filter.kecamatan === kec ? " region-btn-active" : ""}`}
-                  onClick={() => setFilter(f => ({ ...f, kecamatan: f.kecamatan === kec ? "" : kec, kelurahan: "" }))}
+                  onClick={() =>
+                    setFilter((f) => ({
+                      ...f,
+                      kecamatan: f.kecamatan === kec ? "" : kec,
+                      kelurahan: "",
+                    }))
+                  }
                 >
                   {kec}
                 </button>
@@ -532,13 +658,20 @@ export default function WebGIS() {
 
           {filter.kecamatan && (
             <section className="panel">
-              <div className="panel-head"><h3>Kelurahan</h3></div>
+              <div className="panel-head">
+                <h3>Kelurahan</h3>
+              </div>
               <div className="region-list">
-                {kelurahanForKec.map(kel => (
+                {kelurahanForKec.map((kel) => (
                   <button
                     key={kel}
                     className={`region-btn${filter.kelurahan === kel ? " region-btn-active" : ""}`}
-                    onClick={() => setFilter(f => ({ ...f, kelurahan: f.kelurahan === kel ? "" : kel }))}
+                    onClick={() =>
+                      setFilter((f) => ({
+                        ...f,
+                        kelurahan: f.kelurahan === kel ? "" : kel,
+                      }))
+                    }
                   >
                     {kel}
                   </button>
@@ -548,7 +681,9 @@ export default function WebGIS() {
           )}
 
           <section className="panel">
-            <div className="panel-head"><h3>Statistik</h3></div>
+            <div className="panel-head">
+              <h3>Statistik</h3>
+            </div>
             <div className="stats-grid">
               {[
                 { icon: "🏦", num: stats.total, label: "Total ATM" },
@@ -568,40 +703,68 @@ export default function WebGIS() {
           </section>
 
           <section className="panel">
-            <div className="panel-head"><h3>Legenda Lokasi</h3></div>
+            <div className="panel-head">
+              <h3>Legenda Lokasi</h3>
+            </div>
             <div className="legend-list">
-              {Object.entries(tipeCounts).sort((a, b) => b[1] - a[1]).map(([tipe, count]) => {
-                const cfg = getTipeConfig(tipe);
-                return (
-                  <div key={tipe} className="legend-item" onClick={() => setFilter(f => ({ ...f, tipe: f.tipe === tipe ? "" : tipe }))}>
-                    <div className="legend-dot" style={{ background: cfg.color }}>{cfg.icon}</div>
-                    <span className="legend-label">{tipe}</span>
-                    <span className="legend-count">{count}</span>
-                  </div>
-                );
-              })}
+              {Object.entries(tipeCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([tipe, count]) => {
+                  const cfg = getTipeConfig(tipe);
+                  return (
+                    <div
+                      key={tipe}
+                      className="legend-item"
+                      onClick={() =>
+                        setFilter((f) => ({
+                          ...f,
+                          tipe: f.tipe === tipe ? "" : tipe,
+                        }))
+                      }
+                    >
+                      <div
+                        className="legend-dot"
+                        style={{ background: cfg.color }}
+                      >
+                        {cfg.icon}
+                      </div>
+                      <span className="legend-label">{tipe}</span>
+                      <span className="legend-count">{count}</span>
+                    </div>
+                  );
+                })}
             </div>
           </section>
         </div>
       </aside>
 
       <div className="layer-switcher">
-        {(Object.keys(TILE_LAYERS) as Array<keyof typeof TILE_LAYERS>).map(key => (
-          <button
-            key={key}
-            className={`layer-btn${activeLayer === key ? " layer-btn-active" : ""}`}
-            onClick={() => setActiveLayer(key)}
-          >
-            {TILE_LAYERS[key].label}
-          </button>
-        ))}
+        {(Object.keys(TILE_LAYERS) as Array<keyof typeof TILE_LAYERS>).map(
+          (key) => (
+            <button
+              key={key}
+              className={`layer-btn${activeLayer === key ? " layer-btn-active" : ""}`}
+              onClick={() => setActiveLayer(key)}
+            >
+              {TILE_LAYERS[key].label}
+            </button>
+          ),
+        )}
       </div>
 
       <div className="map-actions">
-        <button className="action-btn" onClick={findMyLocation} title="Lokasi Saya">
+        <button
+          className="action-btn"
+          onClick={findMyLocation}
+          title="Lokasi Saya"
+        >
           <span>📍</span>
         </button>
-        <button className="action-btn action-btn-primary" onClick={handleLocateNearest} title="ATM Terdekat">
+        <button
+          className="action-btn action-btn-primary"
+          onClick={handleLocateNearest}
+          title="ATM Terdekat"
+        >
           <span>🧭</span>
         </button>
       </div>
@@ -615,21 +778,37 @@ export default function WebGIS() {
         <div className="info-panel">
           <div className="panel-grabber" />
           <div className="info-header">
-            <div className="panel-icon" style={{ background: getTipeConfig(selectedATM.properties.tipe_lokasi).color }}>
+            <div
+              className="panel-icon"
+              style={{
+                background: getTipeConfig(selectedATM.properties.tipe_lokasi)
+                  .color,
+              }}
+            >
               {getTipeConfig(selectedATM.properties.tipe_lokasi).icon}
             </div>
             <div className="info-title-wrap">
               <h2 className="panel-title">{selectedATM.properties.nama_atm}</h2>
-              <span className="panel-tipe">{selectedATM.properties.tipe_lokasi}</span>
+              <span className="panel-tipe">
+                {selectedATM.properties.tipe_lokasi}
+              </span>
             </div>
-            <button className="close-panel-btn" onClick={() => setPanelOpen(false)}>✕</button>
+            <button
+              className="close-panel-btn"
+              onClick={() => setPanelOpen(false)}
+            >
+              ✕
+            </button>
           </div>
           <div className="info-body">
             {[
               ["Alamat", selectedATM.properties.alamat],
               ["Kelurahan", selectedATM.properties.kelurahan],
               ["Kecamatan", selectedATM.properties.kecamatan],
-              ["Jam Operasional", selectedATM.properties.jam_operasional || "—"],
+              [
+                "Jam Operasional",
+                selectedATM.properties.jam_operasional || "—",
+              ],
               ["Kode Pos", selectedATM.properties.kode_pos],
             ].map(([key, val]) => (
               <div key={key} className="panel-row">
@@ -641,7 +820,10 @@ export default function WebGIS() {
               className="directions-btn"
               onClick={() => {
                 const [lng, lat] = selectedATM.geometry.coordinates;
-                window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`, "_blank");
+                window.open(
+                  `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+                  "_blank",
+                );
               }}
             >
               🗺️ Buka di Google Maps
@@ -652,14 +834,19 @@ export default function WebGIS() {
 
       {toast && (
         <div className={`toast toast-${toast.type}`}>
-          {toast.type === "success" ? "✅" : toast.type === "error" ? "❌" : "ℹ️"} {toast.msg}
+          {toast.type === "success"
+            ? "✅"
+            : toast.type === "error"
+              ? "❌"
+              : "ℹ️"}{" "}
+          {toast.msg}
         </div>
       )}
 
       {/* ── DIARY SURVEI MODAL ── */}
       {showDiary && (
         <div className="modal-backdrop" onClick={() => setShowDiary(false)}>
-          <div className="diary-modal" onClick={e => e.stopPropagation()}>
+          <div className="diary-modal" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
             <div className="diary-header">
               <div className="diary-title-group">
@@ -669,12 +856,16 @@ export default function WebGIS() {
                   <h2 className="diary-heading">Diary Survei Lapangan</h2>
                 </div>
               </div>
-              <button className="modal-close" onClick={() => setShowDiary(false)}>✕</button>
+              <button
+                className="modal-close"
+                onClick={() => setShowDiary(false)}
+              >
+                ✕
+              </button>
             </div>
 
             {/* Main layout: polaroid kiri + info kanan */}
             <div className="diary-body">
-
               {/* LEFT: Polaroid + nav */}
               <div className="diary-left">
                 {/* Stage cork board */}
@@ -686,42 +877,78 @@ export default function WebGIS() {
 
                   <div
                     className="polaroid"
-                    style={{ transform: `rotate(${SURVEY_PHOTOS[diaryIdx].rotate})` }}
+                    style={{
+                      transform: `rotate(${SURVEY_PHOTOS[diaryIdx].rotate})`,
+                    }}
                   >
                     <div className="tape tape-top" />
                     <div
                       className="polaroid-photo"
-                      style={{ background: SURVEY_PHOTOS[diaryIdx].src
-                        ? undefined
-                        : `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)` }}
+                      style={{
+                        background: SURVEY_PHOTOS[diaryIdx].src
+                          ? undefined
+                          : `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)`,
+                      }}
                     >
-                      {SURVEY_PHOTOS[diaryIdx].src
-                        ? <img src={SURVEY_PHOTOS[diaryIdx].src} alt={SURVEY_PHOTOS[diaryIdx].label} className="polaroid-img" onError={e => { (e.currentTarget.parentElement!).style.background = `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)`; e.currentTarget.style.display = "none"; }} />
-                        : (
-                          <div className="photo-placeholder">
-                            <span className="photo-ph-icon">📷</span>
-                            <span className="photo-ph-text">Foto survei</span>
-                            <span className="photo-ph-hint">upload ke /foto-survei/</span>
-                          </div>
-                        )
-                      }
+                      {SURVEY_PHOTOS[diaryIdx].src ? (
+                        <img
+                          src={SURVEY_PHOTOS[diaryIdx].src}
+                          alt={SURVEY_PHOTOS[diaryIdx].label}
+                          className="polaroid-img"
+                          onError={(e) => {
+                            e.currentTarget.parentElement!.style.background = `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)`;
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <div className="photo-placeholder">
+                          <span className="photo-ph-icon">📷</span>
+                          <span className="photo-ph-text">Foto survei</span>
+                          <span className="photo-ph-hint">
+                            upload ke /foto-survei/
+                          </span>
+                        </div>
+                      )}
                       <div className="photo-grain" />
                     </div>
                     <div className="polaroid-caption">
-                      <p className="polaroid-label">{SURVEY_PHOTOS[diaryIdx].label}</p>
+                      <p className="polaroid-label">
+                        {SURVEY_PHOTOS[diaryIdx].label}
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Dots nav */}
                 <div className="diary-nav">
-                  <button className="diary-nav-btn" onClick={() => setDiaryIdx(i => (i - 1 + SURVEY_PHOTOS.length) % SURVEY_PHOTOS.length)}>‹</button>
+                  <button
+                    className="diary-nav-btn"
+                    onClick={() =>
+                      setDiaryIdx(
+                        (i) =>
+                          (i - 1 + SURVEY_PHOTOS.length) % SURVEY_PHOTOS.length,
+                      )
+                    }
+                  >
+                    ‹
+                  </button>
                   <div className="diary-dots">
                     {SURVEY_PHOTOS.map((_, i) => (
-                      <button key={i} className={`diary-dot${i === diaryIdx ? " diary-dot-active" : ""}`} onClick={() => setDiaryIdx(i)} />
+                      <button
+                        key={i}
+                        className={`diary-dot${i === diaryIdx ? " diary-dot-active" : ""}`}
+                        onClick={() => setDiaryIdx(i)}
+                      />
                     ))}
                   </div>
-                  <button className="diary-nav-btn" onClick={() => setDiaryIdx(i => (i + 1) % SURVEY_PHOTOS.length)}>›</button>
+                  <button
+                    className="diary-nav-btn"
+                    onClick={() =>
+                      setDiaryIdx((i) => (i + 1) % SURVEY_PHOTOS.length)
+                    }
+                  >
+                    ›
+                  </button>
                 </div>
               </div>
 
@@ -731,7 +958,9 @@ export default function WebGIS() {
                 <span className="diary-tag">{SURVEY_PHOTOS[diaryIdx].tag}</span>
 
                 {/* Title */}
-                <h3 className="diary-info-title">{SURVEY_PHOTOS[diaryIdx].label}</h3>
+                <h3 className="diary-info-title">
+                  {SURVEY_PHOTOS[diaryIdx].label}
+                </h3>
 
                 {/* Divider */}
                 <div className="diary-info-divider" />
@@ -742,34 +971,44 @@ export default function WebGIS() {
                     <span className="diary-info-icon">📍</span>
                     <div>
                       <p className="diary-info-key">Lokasi</p>
-                      <p className="diary-info-val">{SURVEY_PHOTOS[diaryIdx].location}</p>
+                      <p className="diary-info-val">
+                        {SURVEY_PHOTOS[diaryIdx].location}
+                      </p>
                     </div>
                   </div>
                   <div className="diary-info-row">
                     <span className="diary-info-icon">📅</span>
                     <div>
                       <p className="diary-info-key">Tanggal Survei</p>
-                      <p className="diary-info-val">{SURVEY_PHOTOS[diaryIdx].date}</p>
+                      <p className="diary-info-val">
+                        {SURVEY_PHOTOS[diaryIdx].date}
+                      </p>
                     </div>
                   </div>
                   <div className="diary-info-row">
                     <span className="diary-info-icon">👥</span>
                     <div>
                       <p className="diary-info-key">Tim Survei</p>
-                      <p className="diary-info-val">Puan Nabila · Giva Nabila · Nabila Maulina</p>
+                      <p className="diary-info-val">
+                        Puan Nabila · Giva Nabila · Nabila Maulina
+                      </p>
                     </div>
                   </div>
                   <div className="diary-info-row">
                     <span className="diary-info-icon">🎓</span>
                     <div>
                       <p className="diary-info-key">Instansi</p>
-                      <p className="diary-info-val">Universitas Riau — Pekanbaru</p>
+                      <p className="diary-info-val">
+                        Universitas Riau — Pekanbaru
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Counter */}
-                <p className="diary-counter">{diaryIdx + 1} / {SURVEY_PHOTOS.length} dokumentasi</p>
+                <p className="diary-counter">
+                  {diaryIdx + 1} / {SURVEY_PHOTOS.length} dokumentasi
+                </p>
               </div>
             </div>
           </div>
@@ -779,18 +1018,26 @@ export default function WebGIS() {
       {/* ── TIM PENGEMBANG MODAL ── */}
       {showTeam && (
         <div className="modal-backdrop" onClick={() => setShowTeam(false)}>
-          <div className="team-modal" onClick={e => e.stopPropagation()}>
+          <div className="team-modal" onClick={(e) => e.stopPropagation()}>
             {/* Header */}
             <div className="team-header">
               <div>
                 <p className="team-eyebrow">WebGIS ATM BNI Pekanbaru</p>
-                <h2 className="team-heading">Tim <em>Pengembang</em></h2>
+                <h2 className="team-heading">
+                  Tim <em>Pengembang</em>
+                </h2>
               </div>
-              <button className="modal-close" onClick={() => setShowTeam(false)}>✕</button>
+              <button
+                className="modal-close"
+                onClick={() => setShowTeam(false)}
+              >
+                ✕
+              </button>
             </div>
 
             <p className="team-desc">
-              Kelompok mahasiswa yang bertanggung jawab dalam pengembangan sistem informasi geografis ini sebagai tugas akhir mata kuliah.
+              Kelompok mahasiswa yang bertanggung jawab dalam pengembangan
+              sistem informasi geografis ini sebagai tugas akhir mata kuliah.
             </p>
 
             {/* Cards */}
@@ -798,20 +1045,43 @@ export default function WebGIS() {
               {TEAM_MEMBERS.map((m, i) => (
                 <div className="team-card" key={i}>
                   {/* Avatar */}
-                  <div className="team-avatar" style={{ background: m.photo ? "transparent" : m.color }}>
-                    {m.photo
-                      ? <img src={m.photo} alt={m.name} className="team-avatar-photo" onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; (e.currentTarget.nextSibling as HTMLElement).style.display = "flex"; }} />
-                      : null
-                    }
-                    <span className="team-initials" style={{ display: m.photo ? "none" : "flex" }}>{m.initials}</span>
-                    <div className="team-avatar-ring" style={{ borderColor: m.color + "55" }} />
+                  <div
+                    className="team-avatar"
+                    style={{ background: m.photo ? "transparent" : m.color }}
+                  >
+                    {m.photo ? (
+                      <img
+                        src={m.photo}
+                        alt={m.name}
+                        className="team-avatar-photo"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display =
+                            "none";
+                          (
+                            e.currentTarget.nextSibling as HTMLElement
+                          ).style.display = "flex";
+                        }}
+                      />
+                    ) : null}
+                    <span
+                      className="team-initials"
+                      style={{ display: m.photo ? "none" : "flex" }}
+                    >
+                      {m.initials}
+                    </span>
+                    <div
+                      className="team-avatar-ring"
+                      style={{ borderColor: m.color + "55" }}
+                    />
                   </div>
 
                   {/* Info */}
                   <div className="team-info">
                     <h3 className="team-name">{m.name}</h3>
                     <span className="team-nim">NIM {m.nim}</span>
-                    <span className="team-role" style={{ color: m.color }}>{m.role}</span>
+                    <span className="team-role" style={{ color: m.color }}>
+                      {m.role}
+                    </span>
                   </div>
 
                   {/* Contact */}
@@ -823,22 +1093,46 @@ export default function WebGIS() {
                       rel="noopener noreferrer"
                     >
                       <span className="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
-                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                          <circle cx="12" cy="12" r="4"/>
-                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          width="14"
+                          height="14"
+                        >
+                          <rect
+                            x="2"
+                            y="2"
+                            width="20"
+                            height="20"
+                            rx="5"
+                            ry="5"
+                          />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle
+                            cx="17.5"
+                            cy="6.5"
+                            r="1"
+                            fill="currentColor"
+                            stroke="none"
+                          />
                         </svg>
                       </span>
                       {m.ig}
                     </a>
-                    <a
-                      className="team-contact-link"
-                      href={`mailto:${m.gmail}`}
-                    >
+                    <a className="team-contact-link" href={`mailto:${m.gmail}`}>
                       <span className="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
-                          <rect x="2" y="4" width="20" height="16" rx="2"/>
-                          <polyline points="2,4 12,13 22,4"/>
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          width="14"
+                          height="14"
+                        >
+                          <rect x="2" y="4" width="20" height="16" rx="2" />
+                          <polyline points="2,4 12,13 22,4" />
                         </svg>
                       </span>
                       {m.gmail}
@@ -849,9 +1143,9 @@ export default function WebGIS() {
             </div>
 
             <div className="team-footer">
-              <span>🎓 Universitas Riau · Pekanbaru</span>
+              <span>Sistem Informasi · Universitas Riau · Pekanbaru</span>
               <span>·</span>
-              <span>Semester Genap 2023/2024</span>
+              <span>Semester Genap 2025/2026</span>
             </div>
           </div>
         </div>
