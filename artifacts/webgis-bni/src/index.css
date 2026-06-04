@@ -8,6 +8,8 @@
   --bni-orange: #f37021;
   --bni-blue: #003d79;
   --bni-orange-light: #ff9d52;
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
 
   --surface: rgba(255, 255, 255, 0.72);
   --surface-strong: rgba(255, 255, 255, 0.88);
@@ -27,7 +29,9 @@
   --radius-xs: 12px;
   --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
-  --app-font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --app-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -41,20 +45,26 @@ html, body, #root {
 }
 
 /* =====================================================
-   SPLASH SCREEN
+   SPLASH SCREEN — Luxury Glassmorphism
 ===================================================== */
 
 .splash-screen {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: linear-gradient(145deg, #0a1628 0%, #003d79 45%, #001f3d 100%);
+  overflow: hidden;
+
+  /* Deep luxury dark gradient */
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(0, 30, 80, 0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(40, 10, 80, 0.7) 0%, transparent 65%),
+    linear-gradient(160deg, #030a18 0%, #060d20 40%, #09112a 70%, #04080f 100%);
+
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  transition: opacity 0.8s ease, visibility 0.8s ease;
+
+  transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
 }
 
 .splash-screen.hide {
@@ -63,47 +73,227 @@ html, body, #root {
   pointer-events: none;
 }
 
+/* ── Floating orbs ── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbDrift 8s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0, 80, 180, 0.35) 0%, transparent 70%);
+  top: -120px; left: -100px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(100, 20, 180, 0.28) 0%, transparent 70%);
+  bottom: -80px; right: -80px;
+  animation-delay: -3s;
+  animation-direction: reverse;
+}
+
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.18) 0%, transparent 70%);
+  top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -1.5s;
+}
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 30px) scale(0.97); }
+}
+
+/* ── Mesh / grid overlay ── */
+.splash-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* ── Inner content ── */
+.splash-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+  padding: 0 24px;
+}
+
+/* ── Location badge pill ── */
+.splash-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  color: rgba(255,255,255,0.55);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s 0.1s both;
+}
+
+.splash-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── Logo glass card ── */
 .splash-logo {
-  width: 96px; height: 96px;
-  border-radius: 28px;
-  background: rgba(255,255,255,0.12);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.25);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-  animation: pulse-logo 2s ease-in-out infinite;
+  position: relative;
+  width: 100px; height: 100px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.2),
+    0 0 0 1px rgba(201,168,76,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.2s both, logoGlow 3s 1s ease-in-out infinite;
 }
 
-@keyframes pulse-logo {
-  0%, 100% { box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 0 rgba(243,112,33,0); }
-  50% { box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 16px rgba(243,112,33,0.15); }
+.splash-logo-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 38px;
+  border: 1px solid rgba(201,168,76,0.2);
+  animation: ringPulse 2.5s ease-in-out infinite;
 }
 
-.splash-logo-icon { font-size: 48px; }
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
 
-.splash-title {
-  font-size: 28px; font-weight: 800;
-  color: white; letter-spacing: -0.03em;
+@keyframes logoGlow {
+  0%, 100% { box-shadow: 0 24px 64px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2), 0 0 0 1px rgba(201,168,76,0.15); }
+  50% { box-shadow: 0 24px 64px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2), 0 0 0 1px rgba(201,168,76,0.4), 0 0 40px rgba(201,168,76,0.12); }
+}
+
+.splash-logo-icon {
+  font-size: 48px;
+  position: relative; z-index: 1;
+}
+
+/* ── Typography headline wrap ── */
+.splash-headline-wrap {
+  margin-bottom: 28px;
+  animation: fadeUp 0.9s 0.3s both;
+}
+
+.splash-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.splash-title-display {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 80px);
+  font-weight: 300;
+  line-height: 1;
+  color: white;
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
+/* The italic "ATM" part — elegant italic display */
+.splash-title-display em {
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #a07828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-right: 6px;
 }
 
 .splash-subtitle {
-  font-size: 14px; color: rgba(255,255,255,0.6);
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.04em;
 }
 
+/* ── Divider ── */
+.splash-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 200px;
+  margin-bottom: 24px;
+  animation: fadeUp 1s 0.4s both;
+}
+
+.splash-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+}
+
+.splash-divider-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.5);
+}
+
+/* ── Loading bar ── */
 .loading-bar {
-  width: 240px; height: 6px;
+  width: 220px; height: 2px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.08);
   overflow: hidden;
-  margin-top: 8px;
+  margin-bottom: 20px;
+  animation: fadeUp 1s 0.5s both;
+  position: relative;
 }
 
 .loading-progress {
   height: 100%;
-  background: linear-gradient(90deg, var(--bni-orange), #ffb17c);
+  background: linear-gradient(90deg, var(--bni-blue), var(--gold), var(--bni-orange));
   border-radius: 999px;
-  animation: loadBar 2.4s ease-in-out forwards;
+  animation: loadBar 2.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  box-shadow: 0 0 12px rgba(201,168,76,0.6);
 }
 
 @keyframes loadBar {
@@ -111,9 +301,33 @@ html, body, #root {
   to { width: 100%; }
 }
 
-.splash-count {
+/* ── Meta count ── */
+.splash-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  animation: fadeUp 1s 0.6s both;
+}
+
+.splash-meta-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: white;
+  letter-spacing: -0.02em;
+}
+
+.splash-meta-label {
+  font-family: var(--font-sans);
   font-size: 12px;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.06em;
+}
+
+/* ── Shared fade-up animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* =====================================================

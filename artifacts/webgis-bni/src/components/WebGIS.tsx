@@ -295,15 +295,53 @@ export default function WebGIS() {
     <div className="webgis-root">
       {!splashDone && (
         <div className={`splash-screen${splashHide ? " hide" : ""}`}>
-          <div className="splash-logo">
-            <div className="splash-logo-icon">🏦</div>
+          {/* Floating orbs */}
+          <div className="orb orb-1" />
+          <div className="orb orb-2" />
+          <div className="orb orb-3" />
+          {/* Mesh grid lines */}
+          <div className="splash-grid" />
+
+          <div className="splash-inner">
+            {/* Badge pill */}
+            <div className="splash-badge">
+              <span className="splash-badge-dot" />
+              <span>Pekanbaru · Riau</span>
+            </div>
+
+            {/* Logo glass card */}
+            <div className="splash-logo">
+              <div className="splash-logo-ring" />
+              <span className="splash-logo-icon">🏦</span>
+            </div>
+
+            {/* Typography: display + sans */}
+            <div className="splash-headline-wrap">
+              <p className="splash-eyebrow">Bank BNI</p>
+              <h1 className="splash-title-display">
+                <em>ATM</em> Explorer
+              </h1>
+              <p className="splash-subtitle">Peta Sebaran &amp; Analisis Lokasi ATM</p>
+            </div>
+
+            {/* Divider line */}
+            <div className="splash-divider">
+              <span className="splash-divider-line" />
+              <span className="splash-divider-dot" />
+              <span className="splash-divider-line" />
+            </div>
+
+            {/* Loading */}
+            <div className="loading-bar">
+              <div className="loading-progress" />
+            </div>
+
+            {/* Footer meta */}
+            <div className="splash-meta">
+              <span className="splash-meta-num">{ATM_FEATURES.length}</span>
+              <span className="splash-meta-label">titik ATM terdata</span>
+            </div>
           </div>
-          <div className="splash-title">BNI ATM Explorer</div>
-          <div className="splash-subtitle">Peta Sebaran ATM BNI — Pekanbaru</div>
-          <div className="loading-bar">
-            <div className="loading-progress" />
-          </div>
-          <div className="splash-count">{ATM_FEATURES.length} titik ATM termuat</div>
         </div>
       )}
 
