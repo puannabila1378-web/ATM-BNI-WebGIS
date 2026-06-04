@@ -62,6 +62,7 @@ const TEAM_MEMBERS = [
     gmail: "anggota1@gmail.com",
     initials: "A1",
     color: "#003d79",
+    photo: "/foto-tim/anggota1.jpg", // ganti nama file sesuai foto kamu
   },
   {
     name: "Nama Anggota 2",
@@ -71,6 +72,7 @@ const TEAM_MEMBERS = [
     gmail: "anggota2@gmail.com",
     initials: "A2",
     color: "#7c3aed",
+    photo: "/foto-tim/anggota2.jpg",
   },
   {
     name: "Nama Anggota 3",
@@ -80,6 +82,7 @@ const TEAM_MEMBERS = [
     gmail: "anggota3@gmail.com",
     initials: "A3",
     color: "#c9a84c",
+    photo: "/foto-tim/anggota3.jpg",
   },
 ];
 
@@ -760,8 +763,12 @@ export default function WebGIS() {
               {TEAM_MEMBERS.map((m, i) => (
                 <div className="team-card" key={i}>
                   {/* Avatar */}
-                  <div className="team-avatar" style={{ background: m.color }}>
-                    <span className="team-initials">{m.initials}</span>
+                  <div className="team-avatar" style={{ background: m.photo ? "transparent" : m.color }}>
+                    {m.photo
+                      ? <img src={m.photo} alt={m.name} className="team-avatar-photo" onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; (e.currentTarget.nextSibling as HTMLElement).style.display = "flex"; }} />
+                      : null
+                    }
+                    <span className="team-initials" style={{ display: m.photo ? "none" : "flex" }}>{m.initials}</span>
                     <div className="team-avatar-ring" style={{ borderColor: m.color + "55" }} />
                   </div>
 
