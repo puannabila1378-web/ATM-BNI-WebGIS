@@ -10,6 +10,79 @@ L.Icon.Default.mergeOptions({
   shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
 });
 
+const SURVEY_PHOTOS = [
+  {
+    label: "Survei di ATM Kampus UNri",
+    location: "Jl. HR Soebrantas, Panam",
+    date: "Maret 2024",
+    rotate: "-2deg",
+    accent: "#1e3a5f",
+    src: "", // ganti dengan URL foto asli
+  },
+  {
+    label: "Survei di ATM HR Soebrantas",
+    location: "Jl. HR Soebrantas No.155",
+    date: "Maret 2024",
+    rotate: "1.5deg",
+    accent: "#2d4a2d",
+    src: "",
+  },
+  {
+    label: "Survei di ATM Mall SKA",
+    location: "Jl. Soekarno Hatta, Pekanbaru",
+    date: "April 2024",
+    rotate: "-1deg",
+    accent: "#4a2d1a",
+    src: "",
+  },
+  {
+    label: "Survei di ATM Sudirman City Walk",
+    location: "Jl. Jenderal Sudirman, Pekanbaru",
+    date: "April 2024",
+    rotate: "2deg",
+    accent: "#1a2d4a",
+    src: "",
+  },
+  {
+    label: "Survei di ATM Kantor Cabang Utama",
+    location: "Jl. Jenderal Sudirman No.499",
+    date: "April 2024",
+    rotate: "-1.5deg",
+    accent: "#3a1a4a",
+    src: "",
+  },
+];
+
+const TEAM_MEMBERS = [
+  {
+    name: "Nama Anggota 1",
+    nim: "2101234567",
+    role: "Ketua Tim & GIS Developer",
+    ig: "@username1",
+    gmail: "anggota1@gmail.com",
+    initials: "A1",
+    color: "#003d79",
+  },
+  {
+    name: "Nama Anggota 2",
+    nim: "2101234568",
+    role: "Data Analyst & Kartografi",
+    ig: "@username2",
+    gmail: "anggota2@gmail.com",
+    initials: "A2",
+    color: "#7c3aed",
+  },
+  {
+    name: "Nama Anggota 3",
+    nim: "2101234569",
+    role: "UI/UX & Pengembang Web",
+    ig: "@username3",
+    gmail: "anggota3@gmail.com",
+    initials: "A3",
+    color: "#c9a84c",
+  },
+];
+
 const TILE_LAYERS = {
   osm: {
     url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
@@ -98,6 +171,9 @@ export default function WebGIS() {
   const [searchResults, setSearchResults] = useState<ATMFeature[]>([]);
   const [showSearch, setShowSearch] = useState(false);
   const [visibleCount, setVisibleCount] = useState(ATM_FEATURES.length);
+  const [showDiary, setShowDiary] = useState(false);
+  const [diaryIdx, setDiaryIdx] = useState(0);
+  const [showTeam, setShowTeam] = useState(false);
 
   const showToast = useCallback((msg: string, type: string = "info") => {
     setToast({ msg, type });
@@ -150,6 +226,12 @@ export default function WebGIS() {
     const t2 = setTimeout(() => setSplashDone(true), 3500);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
+
+  useEffect(() => {
+    if (!showDiary) return;
+    const iv = setInterval(() => setDiaryIdx(i => (i + 1) % SURVEY_PHOTOS.length), 3500);
+    return () => clearInterval(iv);
+  }, [showDiary]);
 
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
@@ -361,6 +443,14 @@ export default function WebGIS() {
           </div>
         </div>
         <div className="topbar-right">
+          <button className="topbar-icon-btn" onClick={() => { setShowDiary(true); setDiaryIdx(0); }} title="Diary Survei">
+            <span>📸</span>
+            <span className="topbar-icon-label">Diary Survei</span>
+          </button>
+          <button className="topbar-icon-btn" onClick={() => setShowTeam(true)} title="Tim Pengembang">
+            <span>👥</span>
+            <span className="topbar-icon-label">Tim Kami</span>
+          </button>
           <div className="badge-stat">
             <span className="badge-num">{visibleCount}</span>
             <small>ATM Aktif</small>
@@ -555,6 +645,173 @@ export default function WebGIS() {
       {toast && (
         <div className={`toast toast-${toast.type}`}>
           {toast.type === "success" ? "✅" : toast.type === "error" ? "❌" : "ℹ️"} {toast.msg}
+        </div>
+      )}
+
+      {/* ── DIARY SURVEI MODAL ── */}
+      {showDiary && (
+        <div className="modal-backdrop" onClick={() => setShowDiary(false)}>
+          <div className="diary-modal" onClick={e => e.stopPropagation()}>
+            {/* Header */}
+            <div className="diary-header">
+              <div className="diary-title-group">
+                <span className="diary-pin">📌</span>
+                <div>
+                  <p className="diary-eyebrow">Field Documentation</p>
+                  <h2 className="diary-heading">Diary Survei Lapangan</h2>
+                </div>
+              </div>
+              <button className="modal-close" onClick={() => setShowDiary(false)}>✕</button>
+            </div>
+
+            {/* Photo area */}
+            <div className="diary-stage">
+              {/* Paperclip top */}
+              <div className="paperclip paperclip-tl" />
+              <div className="paperclip paperclip-tr" />
+
+              {/* Polaroid card */}
+              <div
+                className="polaroid"
+                style={{ transform: `rotate(${SURVEY_PHOTOS[diaryIdx].rotate})` }}
+              >
+                {/* Tape strip */}
+                <div className="tape tape-top" />
+
+                {/* Photo */}
+                <div
+                  className="polaroid-photo"
+                  style={{ background: SURVEY_PHOTOS[diaryIdx].src
+                    ? undefined
+                    : `linear-gradient(145deg, ${SURVEY_PHOTOS[diaryIdx].accent}cc, ${SURVEY_PHOTOS[diaryIdx].accent}44)` }}
+                >
+                  {SURVEY_PHOTOS[diaryIdx].src
+                    ? <img src={SURVEY_PHOTOS[diaryIdx].src} alt={SURVEY_PHOTOS[diaryIdx].label} className="polaroid-img" />
+                    : (
+                      <div className="photo-placeholder">
+                        <span className="photo-ph-icon">📷</span>
+                        <span className="photo-ph-text">Tambahkan foto survei</span>
+                        <span className="photo-ph-hint">ganti src di SURVEY_PHOTOS</span>
+                      </div>
+                    )
+                  }
+                  {/* Film grain overlay */}
+                  <div className="photo-grain" />
+                </div>
+
+                {/* Caption */}
+                <div className="polaroid-caption">
+                  <p className="polaroid-label">{SURVEY_PHOTOS[diaryIdx].label}</p>
+                  <p className="polaroid-location">📍 {SURVEY_PHOTOS[diaryIdx].location}</p>
+                  <p className="polaroid-date">{SURVEY_PHOTOS[diaryIdx].date}</p>
+                </div>
+              </div>
+
+              {/* Sticker decorations */}
+              <span className="diary-sticker sticker-1">✨</span>
+              <span className="diary-sticker sticker-2">🗺️</span>
+            </div>
+
+            {/* Navigation */}
+            <div className="diary-nav">
+              <button
+                className="diary-nav-btn"
+                onClick={() => setDiaryIdx(i => (i - 1 + SURVEY_PHOTOS.length) % SURVEY_PHOTOS.length)}
+              >‹</button>
+              <div className="diary-dots">
+                {SURVEY_PHOTOS.map((_, i) => (
+                  <button
+                    key={i}
+                    className={`diary-dot${i === diaryIdx ? " diary-dot-active" : ""}`}
+                    onClick={() => setDiaryIdx(i)}
+                  />
+                ))}
+              </div>
+              <button
+                className="diary-nav-btn"
+                onClick={() => setDiaryIdx(i => (i + 1) % SURVEY_PHOTOS.length)}
+              >›</button>
+            </div>
+
+            <p className="diary-counter">{diaryIdx + 1} / {SURVEY_PHOTOS.length} foto survei</p>
+          </div>
+        </div>
+      )}
+
+      {/* ── TIM PENGEMBANG MODAL ── */}
+      {showTeam && (
+        <div className="modal-backdrop" onClick={() => setShowTeam(false)}>
+          <div className="team-modal" onClick={e => e.stopPropagation()}>
+            {/* Header */}
+            <div className="team-header">
+              <div>
+                <p className="team-eyebrow">WebGIS ATM BNI Pekanbaru</p>
+                <h2 className="team-heading">Tim <em>Pengembang</em></h2>
+              </div>
+              <button className="modal-close" onClick={() => setShowTeam(false)}>✕</button>
+            </div>
+
+            <p className="team-desc">
+              Kelompok mahasiswa yang bertanggung jawab dalam pengembangan sistem informasi geografis ini sebagai tugas akhir mata kuliah.
+            </p>
+
+            {/* Cards */}
+            <div className="team-cards">
+              {TEAM_MEMBERS.map((m, i) => (
+                <div className="team-card" key={i}>
+                  {/* Avatar */}
+                  <div className="team-avatar" style={{ background: m.color }}>
+                    <span className="team-initials">{m.initials}</span>
+                    <div className="team-avatar-ring" style={{ borderColor: m.color + "55" }} />
+                  </div>
+
+                  {/* Info */}
+                  <div className="team-info">
+                    <h3 className="team-name">{m.name}</h3>
+                    <span className="team-nim">NIM {m.nim}</span>
+                    <span className="team-role" style={{ color: m.color }}>{m.role}</span>
+                  </div>
+
+                  {/* Contact */}
+                  <div className="team-contacts">
+                    <a
+                      className="team-contact-link"
+                      href={`https://instagram.com/${m.ig.replace("@", "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                          <circle cx="12" cy="12" r="4"/>
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                        </svg>
+                      </span>
+                      {m.ig}
+                    </a>
+                    <a
+                      className="team-contact-link"
+                      href={`mailto:${m.gmail}`}
+                    >
+                      <span className="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+                          <rect x="2" y="4" width="20" height="16" rx="2"/>
+                          <polyline points="2,4 12,13 22,4"/>
+                        </svg>
+                      </span>
+                      {m.gmail}
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="team-footer">
+              <span>🎓 Universitas Riau · Pekanbaru</span>
+              <span>·</span>
+              <span>Semester Genap 2023/2024</span>
+            </div>
+          </div>
         </div>
       )}
     </div>
